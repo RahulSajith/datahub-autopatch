@@ -21,20 +21,8 @@ Data pipelines break silently when upstream APIs change their schemas. A field r
 5. **Outputs** a git diff for human review before merging
 
 ## 🏗️ Architecture
-┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│  DataHub        │────▶│  AutoPatch      │────▶│  Patched Code   │
-│  (Schema +      │     │  Agent          │     │  + Git Diff     │
-│   Lineage)      │     │  (GraphQL +     │     │                 │
-│                 │     │   Rule-based    │     │                 │
-│                 │     │   LLM)          │     │                 │
-└─────────────────┘     └─────────────────┘     └─────────────────┘
-│
-▼
-┌─────────────────┐
-│  Upstream API   │
-│  list_price     │
-│  unit_price     │  ← BREAKING CHANGE
-└─────────────────┘
+<img width="1085" height="617" alt="image" src="https://github.com/user-attachments/assets/42ef3e7e-8ec8-4466-acbb-ff809cfcc7dd" />
+
 
 ## 📁 Files
 
