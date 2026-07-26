@@ -7,10 +7,10 @@ import pandas as pd
 def calculate_revenue(df):
     """
     Calculate total revenue from order details.
-    Uses 'list_price' column from ORDER_DETAILS table.
+    Uses 'unit_price' column from ORDER_DETAILS table.
     """
-    # TODO: This will break when API changes list_price -> unit_price
-    revenue = df['list_price'] * df['quantity']
+    # FIXED: Auto-patched by DataHub Agent (list_price -> unit_price)
+    revenue = df['unit_price'] * df['quantity']
     return revenue
 
 def apply_discount(df):
@@ -29,7 +29,7 @@ def main():
     data = {
         'order_id': [1, 2, 3],
         'product_id': [101, 102, 103],
-        'list_price': [29.99, 49.99, 99.99],
+        'unit_price': [29.99, 49.99, 99.99],
         'quantity': [2, 1, 3],
         'discount_amount': [5.00, 0.00, 10.00]
     }
